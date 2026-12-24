@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>سلمى</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      background: linear-gradient(180deg, #1b1742, #2a1d52 45%, #1c224d);
+      color: #fff;
+      font-family: "Cairo", "Tajawal", Tahoma, sans-serif;
+      padding-bottom: 92px;
+      text-align: center;
+    }
+    .hide { display: none !important; }
+    .screen {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .box {
+      width: 100%;
+      max-width: 390px;
+      padding: 24px 18px;
+      border-radius: 24px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+    }
+    .ring {
+      width: 74px;
+      height: 74px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      border: 4px solid rgba(255, 255, 255, 0.15);
+      border-top-color: #ff6aa2;
+      border-right-color: #7c9cff;
+      display: grid;
+      place-items: center;
+      font-size: 24px;
+      animation: spin 1.1s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .avatar {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid rgba(255, 255, 255, 0.45);
+      margin-bottom: 12px;
+    }
+    .pill {
+      width: 100%;
+      padding: 13px 18px;
+      margin-top: 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      background: rgba(255, 255, 255, 0.11);
+      color: #fff;
+      font: 700 16px inherit;
+      text-align: center;
+      cursor: pointer;
+      outline: none;
+    }
+    .wrap {
+      width: 100%;
+      max-width: 410px;
+      margin: 0 auto;
+      padding: 18px 14px 30px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .hero {
+      position: relative;
+      min-height: 340px;
+      border-radius: 24px;
+      overflow: hidden;
+      background: url("photo 1.jpeg") center/cover no-repeat;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 22px 14px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(16, 14, 38, 0.2), rgba(16, 14, 38, 0.86));
+    }
+    .hero > * { position: relative; z-index: 1; }
+    .tag {
+      display: inline-block;
+      margin: 0 auto 8px;
+      padding: 5px 15px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .grid3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .cell {
+      padding: 10px 4px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+    .card {
+      min-height: 125px;
+      padding: 14px 8px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+    .card.open { background: rgba(255, 106, 162, 0.24); border-color: #ff9bc3; }
+    .pic {
+      border-radius: 22px;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding-bottom: 12px;
+    }
+    .pic img { width: 100%; height: 290px; object-fit: cover; display: block; margin-bottom: 10px; }
+    .bar {
+      position: fixed;
+      left: 50%;
+      bottom: 12px;
+      transform: translateX(-50%);
+      width: calc(100% - 24px);
+      max-width: 390px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(24, 21, 52, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 50;
+    }
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(0, 0, 0, 0.58);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+    .modal.show { display: flex; }
+  </style>
+</head>
+<body>
+  <audio id="song" src="song.mp3" loop preload="auto"></audio>
+
+  <div id="s1" class="screen">
+    <div class="box">
+      <div class="ring">💗</div>
+      <h2 id="lt">جاري التحميل</h2>
+    </div>
+  </div>
+
+  <div id="s2" class="screen hide">
+    <div class="box">
+      <img class="avatar" src="photo 1.jpeg" alt="سلمى">
+      <h2>جاهزة 🤔</h2>
+      <p style="font-size:13px;opacity:.88;margin-top:6px">كل اللي هنا هيفضل بيني وبينك طول العمر ❤️</p>
+      <input id="pw" class="pill" type="text" placeholder="الباسورد (love)">
+      <button class="pill" type="button" id="goBtn">يلا بسرعة افتحي 😋❤️</button>
+      <p id="er" style="color:#ff9ab8;font-size:13px;margin-top:8px"></p>
+    </div>
+  </div>
+
+  <div id="s3" class="wrap hide">
+    <div class="hero">
+      <span class="tag">✨ بحبك ❤️</span>
+      <h1 style="font-size:32px;letter-spacing:2px">SALMA</h1>
+      <p style="font-size:18px;font-weight:700">يوم ما عرفنا بعض كان يوم ولادتي ❤️</p>
+    </div>
+
+    <div class="box" style="max-width:100%">
+      <span class="tag">أول مرة اتقابلنا ❤️</span>
+      <p style="font-weight:700">📅 2025-10-15</p>
+      <h3 style="margin-top:8px">بداية عمري معاكي ❤️</h3>
+      <div class="grid3">
+        <div class="cell"><b id="cy">0</b><div>سنة</div></div>
+        <div class="cell"><b id="cm">0</b><div>شهر</div></div>
+        <div class="cell"><b id="cd">0</b><div>يوم</div></div>
+        <div class="cell"><b id="ch">0</b><div>ساعة</div></div>
+        <div class="cell"><b id="cn">0</b><div>دقيقة</div></div>
+        <div class="cell"><b id="cs">0</b><div>ثانية</div></div>
+      </div>
+    </div>
+
+    <div class="box" style="max-width:100%">
+      <h3>اقفي هنا شوية متجريش 😂</h3>
+      <button class="pill" type="button" onclick="this.textContent='بحبك أوي يا سلمى 🤍'">بحبك 🤍</button>
+      <button class="pill" type="button" onclick="this.textContent='بموت في ضحكتك ✨'">بموت فيكي ✨</button>
+      <button class="pill" type="button" onclick="this.textContent='بعشقك ومليش غيرك ❤️'">بعشقك 🔒</button>
+    </div>
+
+    <div>
+      <h3>دوسي على الكروت 😉</h3>
+      <div class="grid2">
+        <div class="card" onclick="fc(this,'محبتش')"><span>♡</span><b>أول كارت اهوووو 😂🫶</b></div>
+        <div class="card" onclick="fc(this,'ولا بحب')"><span>♡</span><b>التاني</b></div>
+        <div class="card" onclick="fc(this,'ولا هحب حد')"><span>♡</span><b>التالت</b></div>
+        <div class="card" onclick="fc(this,'زي ما حبيتك يا أجمل حاجة في حياتي ❤️')"><span>♡</span><b>الرابع</b></div>
+      </div>
+    </div>
+
+    <h3>حياتي باختصار هنا 👇</h3>
+    <div class="pic"><img src="photo 1.jpeg" alt="1"><b>بحبك يا نور عيني ❤️</b></div>
+    <div class="pic"><img src="photo 2.jpeg" alt="2"><b>كل لحظة في عمري بتمنى تكون معاكي ❤️</b></div>
+    <div class="pic"><img src="photo 3.jpeg" alt="3"><b>كل سنة واحنا مع بعض ❤️</b></div>
+    <div class="pic"><img src="photo4.jpeg" alt="4"><b>يا رب كل سنيننا الجاية سوا يا سلمى ❤️</b></div>
+
+    <button class="pill" type="button" id="openPop">🔓 لسه مخلصتش دوسي هنا 🥰❤️</button>
+  </div>
+
+  <div id="bar" class="bar hide">
+    <div style="display:flex;align-items:center;gap:8px;text-align:right">
+      <img src="photo 1.jpeg" alt="" style="width:40px;height:40px;border-radius:50%;object-fit:cover">
+      <div>
+        <b style="font-size:14px">أغنيتنا ❤️</b>
+        <div id="st" style="font-size:11px;color:#d7dbff">متوقف</div>
+      </div>
+    </div>
+    <button id="pb" type="button" class="pill" style="width:40px;height:40px;padding:0;margin:0">▶</button>
+  </div>
+
+  <div id="pop" class="modal">
+    <div class="box" style="background:linear-gradient(160deg,#4262d6,#6686e8)">
+      <div style="font-size:28px;margin-bottom:8px">💌</div>
+      <h2>سلمى</h2>
+      <p id="tm" style="min-height:66px;line-height:1.9;margin:12px 0"></p>
+      <button class="pill" type="button" id="closePop">إغلاق</button>
+    </div>
+  </div>
+
+  <script>
+    const g = (id) => document.getElementById(id);
+    const song = g("song");
+    const msg = "❤️✨ كل سنة وإنتِ حبيبتي، وكل سنة وإنتِ أجمل حاجة حصلتلي في عمري، وكل سنة وإنتِ معايا وفي قلبي وقريبة مني. 🥹❤️\n\nسنة جديدة بتبدأ، وأول أمنياتي فيها إنك تفضلي معايا، وإن ضحكتك متفارقش وشك أبدًا، وإن ربنا يديمك في حياتي وما يحرمنيش منك ولا من وجودك ولا من صوتك اللي بيهون عليا الدنيا كلها. ❤️\n\nمش عارف أبدأ كلامي منين ولا أقولك إيه، لأن مهما كتبت ومهما اتكلمت مش هقدر أوصفلك إنتِ غالية عندي قد إيه، ولا أقدر أوصف إحساسي وأنا داخل سنة جديدة وإنتِ لسه أجمل جزء في أيامي. إنتِ مش مجرد حبيبة بالنسبالي، إنتِ صاحبتي وحبيبتي وأماني وراحتي والحاجة الحلوة اللي لما بفكر فيها بحس إن الدنيا لسه بخير. 🫂❤️\n\nأنا مش بتمنى في السنة الجديدة فلوس ولا دنيا ولا أي حاجة قد ما بتمنى إننا نفضل سوا، نعدي كل الصعب بإيد بعض، ونفرح لبعض، ونكون سند لبعض في كل وقت. نفسي أشوفك دايمًا مبسوطة، وأكون أنا سبب في ضحكتك، وأكون الشخص اللي لما الدنيا تضايقك تلاقيه جنبك، واللي مهما حصل تفضلي مطمنة إنه مش هيسيب إيدك.\n\nولو السنة اللي فاتت كان فيها أي زعل أو خلاف أو لحظات صعبة، فأنا بتمنى إن السنة الجديدة تكون بداية لكل حاجة حلوة بينا، ننسى أي حاجة وجعتنا، ونتعلم من كل موقف، ونحب بعض أكتر، ونفهم بعض أكتر، ونتمسك ببعض مهما الدنيا حاولت تبعدنا. ❤️\n\nعايز أقولك إن وجودك في حياتي مش حاجة عادية، وإن كل لحظة حلوة عيشتها معاكي ليها مكان مخصوص جوايا. بحب تفاصيلك، كلامك، ضحكتك، طريقتك، حتى الحاجات الصغيرة اللي يمكن إنتِ متاخديش بالك منها، أنا بحبها لأنها منك وإنتِ بالنسبة ليا مختلفة عن أي حد.\n\nونفسي السنة دي تكون سنة تحقيق كل أحلامك، أشوفك ناجحة وفرحانة ومحققة كل اللي نفسك فيه، وأكون جنبك في كل خطوة، أفرح لفرحتك وأشجعك وقت تعبك، وأفضل دايمًا الشخص اللي بتلاقي عنده الحب والحنية والأمان.\n\nوعد مني إني هفضل أحاول أخليكي أسعد واحدة في الدنيا، وهفضل أختارك كل يوم من جديد، مش بس في أول السنة، لكن في كل يوم وكل لحظة وكل سنة جاية. 🥹❤️\n\nكل سنة وإنتِ حبيبتي، وكل سنة وإنتِ أجمل أقداري، وكل سنة وإنتِ النعمة اللي بحمد ربنا عليها، ويا رب ما تكونش دي مجرد سنة جديدة، يا رب تكون سنة نقرب فيها من بعض أكتر، ونحقق فيها أحلامنا، ونعيش فيها ذكريات تفضل معانا العمر كله.\n\nبحبك حب أكبر من الكلام، وأكبر من أي رسالة ممكن أكتبهالك، وربنا يخليكي ليا ويديمك في حياتي، وما يجيش يوم أبدأ فيه سنة جديدة من غير ما تكوني أول أمنياتي وأجملها.\n\n🎆❤️ Happy New Year, My Love.\nكل سنة وإنتِ حبيبتي، وكل سنيني الحلوة. ❤️♾️";
+    let tmr = null;
+
+    setTimeout(() => { g("lt").textContent = "ثواني يا روحي معلش 😅✨❤️"; }, 900);
+    setTimeout(() => { g("s1").classList.add("hide"); g("s2").classList.remove("hide"); }, 1800);
+
+    function play() {
+      song.play().then(() => {
+        g("pb").textContent = "❚❚";
+        g("st").textContent = "تشتغل الآن";
+      }).catch(() => {
+        g("pb").textContent = "▶";
+        g("st").textContent = "اضغط للتشغيل";
+      });
+    }
+
+    g("pb").onclick = () => {
+      if (song.paused) play();
+      else { song.pause(); g("pb").textContent = "▶"; g("st").textContent = "متوقف"; }
+    };
+
+    function unlock() {
+      if (g("pw").value.trim().toLowerCase() !== "love") {
+        g("er").textContent = "الباسورد هو love ❤️";
+        return;
+      }
+      g("s2").classList.add("hide");
+      g("s3").classList.remove("hide");
+      g("bar").classList.remove("hide");
+      play();
+    }
+
+    g("goBtn").onclick = unlock;
+    g("pw").onkeydown = (e) => { if (e.key === "Enter") unlock(); };
+
+    function fc(el, txt) {
+      el.classList.add("open");
+      el.querySelector("b").textContent = txt;
+    }
+
+    function tick() {
+      const st = new Date(2025, 9, 15, 0, 0, 0);
+      const now = new Date();
+      let y = now.getFullYear() - st.getFullYear();
+      let m = now.getMonth() - st.getMonth();
+      let d = now.getDate() - st.getDate();
+      if (d < 0) {
+        m--;
+        d += new Date(now.getFullYear(), now.getMonth(), 0).getDate();
+      }
+      if (m < 0) {
+        y--;
+        m += 12;
+      }
+      g("cy").textContent = Math.max(0, y);
+      g("cm").textContent = Math.max(0, m);
+      g("cd").textContent = Math.max(0, d);
+      g("ch").textContent = now.getHours();
+      g("cn").textContent = now.getMinutes();
+      g("cs").textContent = now.getSeconds();
+    }
+    tick();
+    setInterval(tick, 1000);
+
+    g("openPop").onclick = () => {
+      g("pop").classList.add("show");
+      play();
+      clearInterval(tmr);
+      g("tm").textContent = "";
+      let i = 0;
+      tmr = setInterval(() => {
+        g("tm").textContent += msg[i++];
+        if (i >= msg.length) clearInterval(tmr);
+      }, 45);
+    };
+
+    g("closePop").onclick = () => {
+      clearInterval(tmr);
+      g("pop").classList.remove("show");
+    };
+  </script>
+</body>
+</html>
